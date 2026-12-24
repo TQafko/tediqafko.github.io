@@ -31,6 +31,20 @@ export interface Project {
   content: ContentBlock[];
 }
 
+export interface VolunteerEntry {
+  /** ISO date used to sort newest first, e.g. 2024-06 */
+  date: string;
+  /** Role or activity title */
+  title: string;
+  /** Organization, shown under the title */
+  organization: string;
+  /** When it happened, shown as written, e.g. 2023 – 2024 */
+  period: string;
+  description: string;
+  /** Square organization logo */
+  logo: ImageSourcePropType;
+}
+
 export interface Publication {
   year: number;
   image: ImageSourcePropType;

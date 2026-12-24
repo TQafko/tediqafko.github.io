@@ -108,7 +108,7 @@ export function Sidebar({ onNavigate }: Props) {
         </Link>
 
         <NavItem href="/" label="Home" active={pathname === '/'} onNavigate={onNavigate} />
-
+        <NavItem href="/about" label="About Me" active={pathname === '/about'} onNavigate={onNavigate} />
         <View style={styles.projectsRow}>
           <View style={styles.projectsLink}>
             <Link href="/projects" asChild>
@@ -169,8 +169,13 @@ export function Sidebar({ onNavigate }: Props) {
             />
           ))}
 
-        <NavItem href="/about" label="About Me" active={pathname === '/about'} onNavigate={onNavigate} />
         <NavItem href="/research" label="Research" active={pathname === '/research'} onNavigate={onNavigate} />
+        <NavItem
+          href="/volunteering"
+          label="Volunteering"
+          active={pathname === '/volunteering'}
+          onNavigate={onNavigate}
+        />
       </ScrollView>
 
       <View style={styles.footer}>
