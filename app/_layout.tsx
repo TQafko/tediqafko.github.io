@@ -15,8 +15,9 @@ export default function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close the drawer whenever navigation happens on mobile.
+  // Close the drawer after navigation, except when Projects opens the list.
   useEffect(() => {
+    if (pathname === '/projects') return;
     setMenuOpen(false);
   }, [pathname]);
 

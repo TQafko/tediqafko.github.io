@@ -11,6 +11,6 @@ export const theme = {
     tagBackground: '#20293a',
     tagText: '#8fb7f0',
   },
-  sidebarWidth: 264,
+  sidebarWidth: 288,
   contentMaxWidth: 860,
 } as const;
