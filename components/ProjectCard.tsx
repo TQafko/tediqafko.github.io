@@ -40,8 +40,8 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.border,
     borderRadius: 12,
     overflow: 'hidden',
-    // Shorter now that tags are hidden on the projects grid.
-    height: 300,
+    // Tall enough for the thumbnail plus a one-line title and three-line summary.
+    height: 312,
   },
   cardHovered: {
     borderColor: theme.colors.accent,
@@ -60,10 +60,13 @@ const styles = StyleSheet.create({
     color: theme.colors.text,
     fontSize: 18,
     fontWeight: '700',
+    lineHeight: 24,
+    flexShrink: 0,
   },
   description: {
     color: theme.colors.textMuted,
     fontSize: 14,
     lineHeight: 21,
+    flexShrink: 0,
   },
 });
