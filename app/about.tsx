@@ -1,67 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { theme } from '../theme';
 
-interface SkillGroup {
-  label: string;
-  items: string[];
-}
-
-const SKILL_COLUMNS: { title: string; groups: SkillGroup[] }[] = [
-  {
-    title: 'Technical',
-    groups: [
-      {
-        label: 'Hardware',
-        items: [
-          'Soldering SMD & Through-hole',
-          'CAD & 3D Modeling',
-          'Rapid Prototyping & Design',
-        ],
-      },
-      {
-        label: 'Embedded Systems',
-        items: [
-          'Programming Low-Level Drivers',
-          'Protocols: UART, I2C, SPI, JTAG, CAN',
-          'Microcontrollers: AVR, ESP32, ARM',
-        ],
-      },
-      {
-        label: 'Analysis',
-        items: ['Simulation Modeling', 'Signal Processing Techniques'],
-      },
-      {
-        label: 'Lab Test Equipment',
-        items: ['VNA', 'Logic Analyzers'],
-      },
-    ],
-  },
-  {
-    title: 'Software',
-    groups: [
-      { label: 'Simulation & Analysis', items: ['Simulink', 'ANSYS', 'Multisim', 'LabVIEW'] },
-      { label: 'PCB Design', items: ['KiCad', 'Altium'] },
-      { label: 'Embedded & FPGA', items: ['STM32CubeIDE', 'Intel Quartus Prime'] },
-      { label: 'CAD & 3D', items: ['SolidWorks', 'Fusion 360', 'Blender'] },
-      { label: 'Networking', items: ['Wireshark'] },
-    ],
-  },
-  {
-    title: 'Programming Languages',
-    groups: [
-      { label: 'Core', items: ['Python', 'C / C++', 'MATLAB', 'Java'] },
-      { label: 'Embedded & Hardware', items: ['RTOS', 'Verilog'] },
-      { label: 'Robotics & Vision', items: ['ROS', 'OpenCV'] },
-      { label: 'Web & Data', items: ['JavaScript', 'HTML', 'CSS', 'SQL'] },
-      {
-        label: 'Systems & Tooling',
-        items: ['Linux', 'Bash', 'CMake', 'Git', 'Docker', 'TCP'],
-      },
-      { label: 'Documents & Scripting', items: ['LaTeX', 'VBA'] },
-    ],
-  },
-];
-
 const BIO = [
   "I'm an Electrical Engineer working in Software Engineering, with a multidisciplinary background spanning hardware, software, physics, and mathematics.",
   "My work sits at the intersection of Robotics, Embedded Systems, Signal Processing, and Software Engineering. I’ve designed and built robotic platforms across air, land, and sea, including underwater robots, drones, satellites, and rovers. Along the way, I’ve worked with embedded systems, power electronics, motor control, communication protocols, signal processing, algorithm development, and sensor data.",
@@ -70,10 +9,39 @@ const BIO = [
   "Ultimately, I’m interested in building intelligent systems where hardware, software, and algorithms come together to solve real-world problems.",
 ];
 
-// Non-breaking spaces so "C / C++" never splits across lines.
-function keepSlashesTogether(text: string) {
-  return text.replace(/ \/ /g, '\u00A0/\u00A0');
-}
+// `primary` is what I use day to day; `other` is supporting experience.
+const SKILL_ROWS = [
+  {
+    label: 'Languages',
+    primary: 'Python, C/C++, MATLAB',
+    other: 'Java, Verilog, Bash, SQL, JavaScript',
+  },
+  {
+    label: 'Embedded Systems',
+    primary: 'Low-level drivers, RTOS, ARM (STM32), ESP32',
+    other: 'AVR, UART, I2C, SPI, CAN, JTAG, TCP, STM32CubeIDE, ESP-IDF, Intel Quartus Prime',
+  },
+  {
+    label: 'Signal Processing',
+    primary: 'MATLAB, Simulink, Kalman filtering',
+    other: 'Simulation modeling, ANSYS, LabVIEW',
+  },
+  {
+    label: 'Robotics & Controls',
+    primary: 'ROS, OpenCV, PID control',
+    other: 'Motor control, sensor integration, camera triangulation',
+  },
+  {
+    label: 'Hardware',
+    primary: 'KiCad, Altium, SolidWorks',
+    other: 'Fusion 360, Multisim, SMD and through-hole soldering, VNA, logic analyzers',
+  },
+  {
+    label: 'Tools',
+    primary: 'Linux, Git, Docker',
+    other: 'CMake, Wireshark, LaTeX',
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -86,28 +54,17 @@ export default function AboutPage() {
           </Text>
         ))}
         <Text style={styles.sectionTitle}>Skills and Tools</Text>
-        <View style={styles.columns}>
-          {SKILL_COLUMNS.map((column) => (
-            <View key={column.title} style={styles.column}>
-              <Text style={styles.columnTitle}>{column.title}</Text>
-              {column.groups.map((group) => (
-                <View key={group.label} style={styles.group}>
-                  <View style={styles.bulletRow}>
-                    <Text style={styles.bullet}>•</Text>
-                    <Text style={styles.groupLabel}>{group.label}</Text>
-                  </View>
-                  {group.items.map((item) => (
-                    <View key={item} style={[styles.bulletRow, styles.subBulletRow]}>
-                      <Text style={styles.subBullet}>◦</Text>
-                      <Text style={styles.subBulletText}>{keepSlashesTogether(item)}</Text>
-                    </View>
-                  ))}
-                </View>
-              ))}
+        <View style={styles.skillTable}>
+          {SKILL_ROWS.map((row, i) => (
+            <View key={row.label} style={[styles.skillRow, i > 0 && styles.skillRowDivider]}>
+              <Text style={styles.skillLabel}>{row.label}</Text>
+              <Text style={styles.skillValue}>
+                <Text style={styles.skillPrimary}>{row.primary}</Text>
+                <Text style={styles.skillOther}>{`  ·  ${row.other}`}</Text>
+              </Text>
             </View>
           ))}
         </View>
-        <Text style={styles.note}>All at a proficient level or above.</Text>
       </View>
     </ScrollView>
   );
@@ -142,58 +99,44 @@ const styles = StyleSheet.create({
     borderBottomColor: theme.colors.border,
     paddingBottom: 8,
   },
-  columns: {
+  skillTable: {
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: 10,
+    backgroundColor: theme.colors.surface,
+  },
+  skillRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    columnGap: 28,
-    rowGap: 20,
+    columnGap: 20,
+    rowGap: 4,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
   },
-  column: {
-    flexGrow: 1,
-    flexBasis: 200,
-    gap: 12,
+  skillRowDivider: {
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
   },
-  columnTitle: {
-    color: theme.colors.text,
-    fontSize: 17,
+  skillLabel: {
+    flexBasis: 180,
+    flexGrow: 0,
+    color: theme.colors.accent,
+    fontSize: 15,
+    lineHeight: 24,
     fontWeight: '700',
   },
-  group: {
-    gap: 2,
+  skillValue: {
+    flexBasis: 280,
+    flexGrow: 1,
+    flexShrink: 1,
+    fontSize: 16,
+    lineHeight: 24,
   },
-  bulletRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  bullet: {
-    color: theme.colors.textMuted,
-    fontSize: 15,
-    lineHeight: 22,
-  },
-  groupLabel: {
-    flex: 1,
-    color: theme.colors.textMuted,
-    fontSize: 15,
+  skillPrimary: {
+    color: theme.colors.text,
     fontWeight: '600',
-    lineHeight: 22,
   },
-  subBulletRow: {
-    paddingLeft: 18,
-  },
-  subBullet: {
+  skillOther: {
     color: theme.colors.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
-  },
-  subBulletText: {
-    flex: 1,
-    color: theme.colors.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
-  },
-  note: {
-    color: theme.colors.textMuted,
-    fontSize: 13,
-    fontStyle: 'italic',
   },
 });
