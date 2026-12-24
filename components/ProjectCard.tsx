@@ -26,13 +26,6 @@ export function ProjectCard({ project }: Props) {
             <Text style={styles.description} numberOfLines={3}>
               {project.description}
             </Text>
-            <View style={styles.tags}>
-              {project.tags.map((tag) => (
-                <Text key={tag} style={styles.tag}>
-                  {tag}
-                </Text>
-              ))}
-            </View>
           </View>
         </View>
       </Pressable>
@@ -47,8 +40,8 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.border,
     borderRadius: 12,
     overflow: 'hidden',
-    // Fixed content height so every card in the grid is the same size.
-    height: 372,
+    // Shorter now that tags are hidden on the projects grid.
+    height: 300,
   },
   cardHovered: {
     borderColor: theme.colors.accent,
@@ -72,20 +65,5 @@ const styles = StyleSheet.create({
     color: theme.colors.textMuted,
     fontSize: 14,
     lineHeight: 21,
-  },
-  tags: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-    marginTop: 'auto',
-  },
-  tag: {
-    color: theme.colors.tagText,
-    backgroundColor: theme.colors.tagBackground,
-    fontSize: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 999,
-    overflow: 'hidden',
   },
 });
