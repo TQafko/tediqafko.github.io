@@ -65,7 +65,8 @@ export function Sidebar({ onNavigate }: Props) {
         </Link>
 
         <Text style={styles.sectionLabel}>Pages</Text>
-        <NavItem href="/" label="Projects" active={pathname === '/'} onNavigate={onNavigate} />
+        <NavItem href="/" label="Home" active={pathname === '/'} onNavigate={onNavigate} />
+        <NavItem href="/projects" label="Projects" active={pathname === '/projects'} onNavigate={onNavigate} />
         <NavItem href="/about" label="About Me" active={pathname === '/about'} onNavigate={onNavigate} />
         <NavItem href="/research" label="Research" active={pathname === '/research'} onNavigate={onNavigate} />
 

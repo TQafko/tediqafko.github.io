@@ -5,7 +5,7 @@ export const marsRover: Project = {
   title: 'Mars Rover',
   date: '2024-01-01',
   description:
-    'A semi-autonomous MARS Rover with advanced suspension and remote sensing, designed to traverse rugged terrain and explore challenging environments.',
+    'A semi-autonomous MARS Rover designed to traverse rugged terrain and explore challenging environments.',
   tags: ['robot', '3dcad', 'Solidworks'],
   image: require('../../assets/img/mars-rover/rovoer_2.jpg'),
   content: [

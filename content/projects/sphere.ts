@@ -10,7 +10,7 @@ export const sphere: Project = {
   title: 'Object Tracking Sphere',
   date: '2019-03-05',
   description:
-    'A spherical autonomous robot designed for low-cost freshwater monitoring, integrating reaction-wheel actuation, a buoyancy engine, and a modular sensor suite for real-time environmental data collection.',
+    'An autonomous robot for freshwater monitoring, controlled via 2 reaction wheels, a buoyancy engine, and a modular sensor suite for environmental data collection.',
   tags: ['robot', 'water', 'IoT', 'SolidWorks', 'Network'],
   image: require('../../assets/img/sphere/watersphere.png'),
   content: [

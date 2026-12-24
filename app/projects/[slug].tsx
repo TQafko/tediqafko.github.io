@@ -17,7 +17,7 @@ export default function ProjectPage() {
     return (
       <View style={styles.notFound}>
         <Text style={styles.notFoundText}>Project not found.</Text>
-        <Link href="/" style={styles.backLink}>
+        <Link href="/projects" style={styles.backLink}>
           Back to projects
         </Link>
       </View>

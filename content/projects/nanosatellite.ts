@@ -7,17 +7,17 @@ const epsSlidesUri = Asset.fromModule(
 
 export const nanosatellite: Project = {
   slug: 'nanosatellite',
-  title: '1P Nano Satellite',
+  title: 'Pico Satellite',
   date: '2021-10-01',
   description:
-    'A work-in-progress 1P PocketQube Earth observation satellite pushing the limits of miniaturization. It integrates advanced image sensors and commercial off-the-shelf components, with an embedded magnetorquer-based ADCS to precisely control camera pointing for high-quality Earth imaging.',
+    'A pico satellite fully assembled with only PCBs. Integrating a camera with pcb magnetorquers for ADCS to control the camera pointing for Earth imaging.',
   tags: ['satellite', 'space', 'stm32', 'KiCad', 'Altium'],
   image: require('../../assets/img/nanosat/sat.png'),
   content: [
     { type: 'heading', text: 'Overview' },
     {
       type: 'paragraph',
-      text: 'A work-in-progress 1P PocketQube Earth observation satellite pushing the limits of miniaturization. It integrates advanced image sensors and commercial off-the-shelf components, with an embedded magnetorquer-based ADCS to precisely control camera pointing for high-quality Earth imaging.',
+      text: 'A 1P PocketQube Earth observation satellite pushing the limits of miniaturization. It integrates advanced image sensors and commercial off-the-shelf components, with an embedded magnetorquer-based ADCS to precisely control camera pointing for high-quality Earth imaging.',
     },
     { type: 'heading', text: 'Objectives' },
     {

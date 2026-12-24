@@ -1,22 +1,79 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { theme } from '../theme';
 
-const TOOL_ICONS = [
-  { name: 'C/C++', uri: 'https://media.giphy.com/media/3rCcV6sC1o2GY/giphy.gif' },
-  { name: 'Python', uri: 'https://i.giphy.com/media/LMt9638dO8dftAjtco/200.webp' },
-  { name: 'VS Code', uri: 'https://i.giphy.com/media/IdyAQJVN2kVPNUrojM/200.webp' },
-  { name: 'Git', uri: 'https://media.giphy.com/media/kH1DBkPNyZPOk0BxrM/giphy.gif' },
+interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
+const SKILL_COLUMNS: { title: string; groups: SkillGroup[] }[] = [
   {
-    name: 'MATLAB',
-    uri: 'https://www.mathworks.com/company/newsletters/articles/the-mathworks-logo-is-an-eigenfunction-of-the-wave-equation/_jcr_content/mainParsys/image_2.adapt.full.medium.gif/1469941373397.gif',
+    title: 'Technical',
+    groups: [
+      {
+        label: 'Hardware',
+        items: [
+          'Soldering SMD & Through-hole',
+          'CAD & 3D Modeling',
+          'Rapid Prototyping & Design',
+        ],
+      },
+      {
+        label: 'Embedded Systems',
+        items: [
+          'Programming Low-Level Drivers',
+          'Protocols: UART, I2C, SPI, JTAG, CAN',
+          'Microcontrollers: AVR, ESP32, ARM',
+        ],
+      },
+      {
+        label: 'Analysis',
+        items: ['Simulation Modeling', 'Signal Processing Techniques'],
+      },
+      {
+        label: 'Lab Test Equipment',
+        items: ['VNA', 'Logic Analyzers'],
+      },
+    ],
+  },
+  {
+    title: 'Software',
+    groups: [
+      { label: 'Simulation & Analysis', items: ['Simulink', 'ANSYS', 'Multisim', 'LabVIEW'] },
+      { label: 'PCB Design', items: ['KiCad', 'Altium'] },
+      { label: 'Embedded & FPGA', items: ['STM32CubeIDE', 'Intel Quartus Prime'] },
+      { label: 'CAD & 3D', items: ['SolidWorks', 'Fusion 360', 'Blender'] },
+      { label: 'Networking', items: ['Wireshark'] },
+    ],
+  },
+  {
+    title: 'Programming Languages',
+    groups: [
+      { label: 'Core', items: ['Python', 'C / C++', 'MATLAB', 'Java'] },
+      { label: 'Embedded & Hardware', items: ['RTOS', 'Verilog'] },
+      { label: 'Robotics & Vision', items: ['ROS', 'OpenCV'] },
+      { label: 'Web & Data', items: ['JavaScript', 'HTML', 'CSS', 'SQL'] },
+      {
+        label: 'Systems & Tooling',
+        items: ['Linux', 'Bash', 'CMake', 'Git', 'Docker', 'TCP'],
+      },
+      { label: 'Documents & Scripting', items: ['LaTeX', 'VBA'] },
+    ],
   },
 ];
 
 const BIO = [
-  'A recent graduate in EECS working as a Software Engineer at MIT LL with a multidisciplinary skillset and a strong physics and mathematics background. I am looking to apply my knowledge, skills, and creativity to design and develop innovative solutions that contribute to electrical systems and advancements in Robotics, Signal Processing, and Embedded Systems.',
-  'I have built and designed robot platforms that have required skills in designing power supply circuits, writing drivers, and building hardware with I2C, UART, and SPI protocols, ensuring signal integrity in platforms in air, land, and sea with underwater robotics, drones, and rovers. I have also developed experience in motor control systems, electrical hardware testing, and radar emulators and systems.',
-  'I am currently learning more about how to apply Machine Learning and AI to these fields by learning more about Optimization and Control theory on my own.',
+  "I'm an Electrical Engineer working in Software Engineering, with a multidisciplinary background spanning hardware, software, physics, and mathematics.",
+  "My work sits at the intersection of Robotics, Embedded Systems, Signal Processing, and Software Engineering. I’ve designed and built robotic platforms across air, land, and sea, including underwater robots, drones, satellites, and rovers. Along the way, I’ve worked with embedded systems, power electronics, motor control, communication protocols, signal processing, algorithm development, and sensor data.",
+  "I enjoy working across the full stack of a system, from hardware and low-level drivers to algorithms, real-time systems, and software. My experience also includes electrical hardware testing, radar emulators, and developing front-end and back-end systems for both slow and real-time applications involving large datasets.",
+  "Currently, I’m pursuing an M.S. in Human-Robot Interaction at Tufts University while continuing to explore Machine Learning, AI, Optimization, and Control Theory.",
+  "Ultimately, I’m interested in building intelligent systems where hardware, software, and algorithms come together to solve real-world problems.",
 ];
+
+// Non-breaking spaces so "C / C++" never splits across lines.
+function keepSlashesTogether(text: string) {
+  return text.replace(/ \/ /g, '\u00A0/\u00A0');
+}
 
 export default function AboutPage() {
   return (
@@ -28,15 +85,29 @@ export default function AboutPage() {
             {paragraph}
           </Text>
         ))}
-        <Text style={styles.sectionTitle}>Languages and Tools</Text>
-        <View style={styles.tools}>
-          {TOOL_ICONS.map((tool) => (
-            <View key={tool.name} style={styles.tool}>
-              <Image source={{ uri: tool.uri }} style={styles.toolIcon} resizeMode="contain" />
-              <Text style={styles.toolName}>{tool.name}</Text>
+        <Text style={styles.sectionTitle}>Skills and Tools</Text>
+        <View style={styles.columns}>
+          {SKILL_COLUMNS.map((column) => (
+            <View key={column.title} style={styles.column}>
+              <Text style={styles.columnTitle}>{column.title}</Text>
+              {column.groups.map((group) => (
+                <View key={group.label} style={styles.group}>
+                  <View style={styles.bulletRow}>
+                    <Text style={styles.bullet}>•</Text>
+                    <Text style={styles.groupLabel}>{group.label}</Text>
+                  </View>
+                  {group.items.map((item) => (
+                    <View key={item} style={[styles.bulletRow, styles.subBulletRow]}>
+                      <Text style={styles.subBullet}>◦</Text>
+                      <Text style={styles.subBulletText}>{keepSlashesTogether(item)}</Text>
+                    </View>
+                  ))}
+                </View>
+              ))}
             </View>
           ))}
         </View>
+        <Text style={styles.note}>All at a proficient level or above.</Text>
       </View>
     </ScrollView>
   );
@@ -71,23 +142,58 @@ const styles = StyleSheet.create({
     borderBottomColor: theme.colors.border,
     paddingBottom: 8,
   },
-  tools: {
+  columns: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 16,
+    columnGap: 28,
+    rowGap: 20,
   },
-  tool: {
-    alignItems: 'center',
-    gap: 6,
+  column: {
+    flexGrow: 1,
+    flexBasis: 200,
+    gap: 12,
   },
-  toolIcon: {
-    width: 72,
-    height: 72,
-    borderRadius: 10,
-    backgroundColor: theme.colors.surface,
+  columnTitle: {
+    color: theme.colors.text,
+    fontSize: 17,
+    fontWeight: '700',
   },
-  toolName: {
+  group: {
+    gap: 2,
+  },
+  bulletRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  bullet: {
     color: theme.colors.textMuted,
-    fontSize: 12,
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  groupLabel: {
+    flex: 1,
+    color: theme.colors.textMuted,
+    fontSize: 15,
+    fontWeight: '600',
+    lineHeight: 22,
+  },
+  subBulletRow: {
+    paddingLeft: 18,
+  },
+  subBullet: {
+    color: theme.colors.textMuted,
+    fontSize: 14,
+    lineHeight: 21,
+  },
+  subBulletText: {
+    flex: 1,
+    color: theme.colors.textMuted,
+    fontSize: 14,
+    lineHeight: 21,
+  },
+  note: {
+    color: theme.colors.textMuted,
+    fontSize: 13,
+    fontStyle: 'italic',
   },
 });

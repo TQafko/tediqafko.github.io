@@ -9,7 +9,7 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0e1116",
     "web": {
-      "favicon": "./assets/favicon.png",
+      "favicon": "./assets/favicon_tedi.png",
       "bundler": "metro",
       "output": "static"
     },
