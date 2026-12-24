@@ -1,4 +1,5 @@
 import { Slot, usePathname } from 'expo-router';
+import Head from 'expo-router/head';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -21,6 +22,11 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <Head>
+        <title>Tedi Qafko Portfolio</title>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+      </Head>
       <StatusBar style="light" />
       <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
         {isMobile && (
